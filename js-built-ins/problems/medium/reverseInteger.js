@@ -22,6 +22,22 @@
 */
 
 function reverseInteger(num) {
+  let numStr = num.toString();
+  let isNegative = false;
+
+  if (numStr[0] === '-') {
+    isNegative = true;
+    numStr = numStr.slice(1);
+  }
+
+  let reversedStr = numStr.split('').reverse().join('');
+  let reversedNum = parseInt(reversedStr, 10);
+
+  if (isNegative) {
+    reversedNum = -reversedNum;
+  }
+
+  return reversedNum;
   // Your code here
 }
 

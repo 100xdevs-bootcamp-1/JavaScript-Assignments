@@ -21,7 +21,21 @@
   - `npm run test-compressString`
 */
 function compression(str) {
-  // Your code here
+  let result = '';
+  let i = 0;
+  while (i < str.length) {
+    let count = 1;
+    while (i + 1 < str.length && str[i] === str[i + 1]) {
+      count++;
+      i++;
+    }
+    result += str[i];
+    if (count > 1) {
+      result += count;
+    }
+    i++;
+  }
+  return result;
 }
 
 module.exports = compression;

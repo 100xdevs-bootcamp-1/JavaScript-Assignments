@@ -23,7 +23,22 @@
 
 
 function compressWords(arr) {
-  // Your code here
+  let result = [];
+  let i = 0;
+  while (i < arr.length) {
+    let count = 1;
+    while (i + 1 < arr.length && arr[i] === arr[i + 1]) {
+      count++;
+      i++;
+    }
+    if (count > 1) {
+      result.push(arr[i] + count);
+    } else {
+      result.push(arr[i]);
+    }
+    i++;
+  }
+  return result;
 }
 
 

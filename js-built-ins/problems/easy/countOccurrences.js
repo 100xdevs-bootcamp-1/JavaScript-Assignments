@@ -20,7 +20,15 @@
 
 
 function countOccurrences(arr) {
-  // Your code here
+  let maps = new Map();
+  for(let i =0; i<arr.length; i++){
+    if(maps.has(arr[i])){
+      maps.set(arr[i], maps.get(arr[i])+1);
+    }else{
+      maps.set(arr[i], 1);
+    }
+  }
+  return Object.fromEntries(maps);
 }
 
 module.exports = countOccurrences;

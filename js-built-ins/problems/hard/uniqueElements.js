@@ -19,7 +19,17 @@
 */
 
 function getUniqueElements(arr) {
-  // Your code here
+  if(arr.length === 0) return [];
+  let uniqueElements = [];
+  let elementSet = new Set();
+  for(let i = 0; i < arr.length; i++){
+    if(!elementSet.has(arr[i])){
+      elementSet.add(arr[i]);
+      uniqueElements.push(arr[i]);
+    }
+  }
+  return uniqueElements;
+  // Your code here --- IGNORE ---
 }
 
 module.exports = getUniqueElements;

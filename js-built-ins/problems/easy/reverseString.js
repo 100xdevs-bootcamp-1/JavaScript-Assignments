@@ -19,6 +19,9 @@
 */
 
 function reverseString(str) {
+  if(str=="")return "";
+  str = str.split('').reverse().join('');
+  return str;
   // Your code here
 }
 
