@@ -17,6 +17,56 @@
   - `npm run test-calculator`
 */
 
-class Calculator { }
+class Calculator {
+  result;
+  constructor() {
+    this.result = 0;
+  }
+  add(num) {
+    this.result += num;
+  }
+  subtract(num) {
+    this.result -= num;
+  }
+  multiply(num) {
+    this.result *= num;
+  }
+  divide(num) {
+    if (num === 0) {
+      throw new Error("Cannot divide by zero");
+    }
+    this.result /= num;
+  }
+  clear() {
+    this.result = 0;
+  }
+  getResult() {
+    return this.result;
+  }
+  calculate(expression) {
+    // Remove all spaces from the expression
+    const sanitizedExpression = expression.replace(/\s+/g, "");
+
+    // Validate the expression to contain only numbers and valid operators
+    if (!/^[0-9+\-*/().]+$/.test(sanitizedExpression)) {
+      throw new Error("Invalid characters in expression");
+    }
+
+    try {
+      // Use Function constructor to evaluate the expression safely
+      const func = new Function(`return (${sanitizedExpression})`);
+      const evaluatedResult = func();
+      
+      // Check if result is Infinity (division by zero)
+      if (!isFinite(evaluatedResult)) {
+        throw new Error("Division by zero");
+      }
+      
+      this.result = evaluatedResult;
+    } catch (error) {
+      throw new Error(error.message || "Error evaluating expression");
+    }
+  }
+}
 
 module.exports = Calculator;
