@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users {
+  id       String     @id @default(cuid())
+  name     String
+  email    String     @unique
+  password String
+  phone    String
+  role     roles      @default(customer)
+  bookings bookings[]
+  hotels   hotels[]
+  reviews  reviews[]
+}
+
+enum roles {
+  customer
+  owner
+}
+
+model hotels {
+  id           String    @id @default(cuid())
+  ownerId      String
+  hotelName    String
+  description  String
+  city         String
+  country      String
+  amenities    Json      @default("[]")
+  rating       Float     @default(0)
+  totalReviews Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  rooms        rooms[]
+  owner        users     @relation(fields: [ownerId], references: [id])
+  reviews      reviews[]
+}
+
+model rooms {
+  id             String     @id @default(cuid())
+  hotelId        String
+  roomType       String
+  maxOccupancy   Int
+  pricePerNight  Float
+  amenities      Json       @default("[]")
+  totalRooms     Int
+  availableRooms Int
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  hotel          hotels     @relation(fields: [hotelId], references: [id])
+  bookings       bookings[]
+}
+
+model bookings {
+  id         String   @id @default(cuid())
+  userId     String
+  roomId     String
+  checkIn    DateTime
+  checkOut   DateTime
+  totalPrice Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  room       rooms    @relation(fields: [roomId], references: [id])
+  user       users    @relation(fields: [userId], references: [id])
+}
+
+model reviews {
+  id        String   @id @default(cuid())
+  userId    String
+  hotelId   String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      users    @relation(fields: [userId], references: [id])
+  hotel     hotels   @relation(fields: [hotelId], references: [id])
+}
