@@ -11,3 +11,16 @@
 // ```
 // hello world my name is raman
 // ```
+
+
+const fs = require('fs');
+
+
+
+function removeSpaces(){
+    const file = fs.readFileSync('input.txt', 'utf8');
+    const cleaned = file.replace(/\s+/g, ' ').trim();
+    fs.writeFileSync('input.txt', cleaned);
+}
+
+removeSpaces();

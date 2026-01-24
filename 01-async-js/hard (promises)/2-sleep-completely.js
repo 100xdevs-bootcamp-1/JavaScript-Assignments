@@ -5,6 +5,15 @@
  */
 
 function sleep(milliseconds) {
+    const sleep = new Promise((resolve) => {
+        const start = Date.now();
+        while (Date.now() - start < milliseconds) {
+            // Busy wait
+            
+        }
+        resolve();
+    });
+    return sleep;
 }
 
 module.exports = sleep;
