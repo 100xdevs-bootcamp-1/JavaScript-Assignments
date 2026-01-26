@@ -21,6 +21,17 @@
   - `npm run test-nonrepeat`
 */
 function nonrepeat(str) {
-  // Your code here
+  if (str.length === 0) return null;
+  const freq = {};
+  for (let i = 0; i < str.length; i++) {
+    const char = str[i];
+    freq[char] = (freq[char] || 0) + 1;
+  }
+  for (let i = 0; i < str.length; i++) {
+    if (freq[str[i]] === 1) {
+      return str[i];
+    }
+  }
+  return null;
 }
 module.exports = nonrepeat;

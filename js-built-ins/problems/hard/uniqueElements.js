@@ -19,7 +19,14 @@
 */
 
 function getUniqueElements(arr) {
-  // Your code here
+  const seen = {};
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (!seen[arr[i]]) {
+      seen[arr[i]] = true;
+      result.push(arr[i]);
+    }
+  }
+  return result;
 }
-
 module.exports = getUniqueElements;
