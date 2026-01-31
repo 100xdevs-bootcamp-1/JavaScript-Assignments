@@ -19,17 +19,17 @@
   - `npm run test-countChar`
 */
 
-const countCharacters = (statement) => {
-  let result = {};
-  for (let i = 0; i < statement.length; i++) {
-    let char = statement.charAt(i);
-    if (result[char]) {
-      result[char]++;
-    } else {
-      result[char] = 1;
+
+function countCharacters(str){
+  out = {};
+  for(let i=0;i<str.length;i++){
+    if(out[str[i]]>=1){
+      out[str[i]] = out[str[i]] + 1;
+    }
+    else{
+      out[str[i]] = 1;
     }
   }
-  return result;
-};
+  return out;
+}
 module.exports = countCharacters;
-
