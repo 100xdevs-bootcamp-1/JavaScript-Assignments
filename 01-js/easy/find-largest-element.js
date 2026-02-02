@@ -6,6 +6,18 @@
 */
 
 function findLargestElement(numbers) {
+  const n= numbers.length;
+
+  if (n==0){
+    return undefined;
+  }
+  let result= numbers[0];
+  for(let i=1;i< n;i++){
+    if(numbers[i]> result){
+      result=numbers[i];
+    }
+  }
+  return result;
 
 }
 
